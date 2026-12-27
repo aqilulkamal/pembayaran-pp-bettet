@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal Pembayaran QRIS — Pondok Pesantren Bettet</title>
+  <link rel="icon" type="image/png" href="/img/logo-bettet.png" />
+  <link rel="stylesheet" href="/css/styles.css" />
+  <style>
+    .portal-shell {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+    }
+
+    .portal-hero {
+      background: linear-gradient(135deg, #0c523b 0%, #093d2c 100%);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .portal-hero h1 {
+      margin: 0;
+      font-size: 20px;
+    }
+
+    .portal-hero p {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.82);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="app-shell" style="display:block;min-height:100vh">
+    <div class="portal-shell">
+      <div class="portal-hero">
+        <div class="portal-hero-brand">
+          <div class="portal-logo-wrap">
+            <img src="/img/logo-bettet.png" alt="Logo Pondok Pesantren Bettet" class="portal-logo-img" />
+          </div>
+          <div>
+            <h1 id="portal-pesantren-title">Pondok Pesantren Bettet</h1>
+            <p>Portal Cek Tagihan &amp; Pembayaran Otomatis QRIS Wali Santri</p>
+          </div>
+        </div>
+        <a href="/" class="btn btn-outline btn-sm"
+          style="background:rgba(255,255,255,0.14);color:#fff;border-color:rgba(255,255,255,0.35)">
+          ← Kembali ke Admin
+        </a>
+      </div>
+
+      <div class="card" style="margin-bottom:16px">
+        <form id="portal-search-form" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+          <input type="text" class="input" id="portal-nis-input" style="flex:1;min-width:200px"
+            placeholder="Masukkan NIS Santri (contoh: BT-2026-001)" required />
+          <button type="submit" class="btn btn-primary">Cek Tagihan</button>
+        </form>
+        <div class="small text-muted" style="margin-top:8px">
+          Mendukung pembayaran otomatis QRIS untuk <strong>SPP Pondok, SPP Madrasah, Uang Cawu, Uang Gabah,</strong> dan
+          <strong>Uang Akhirussanah</strong>.
+        </div>
+      </div>
+
+      <div id="portal-result"></div>
+    </div>
+  </div>
+
+  <div class="modal-overlay hidden" id="modal-overlay" role="dialog" aria-modal="true">
+    <div class="modal-dialog" id="modal-dialog">
+      <div class="modal-header">
+        <h2 id="modal-title">Pembayaran QRIS</h2>
+        <button class="btn-icon" id="modal-close" aria-label="Tutup">✕</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+  <div class="print-area" id="print-area"></div>
+
+  <script type="module" src="/js/portal.js"></script>
+</body>
+
+</html>

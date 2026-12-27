@@ -1,0 +1,17 @@
+{
+  "name": "pembayaran-pp-bettet",
+  "version": "1.0.0",
+  "description": "Aplikasi Web Pembayaran Santri Pondok Pesantren Bettet (SPP Pondok, SPP Madrasah, Uang Cawu, Uang Gabah, Uang Akhirussanah)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/app.test.js"
+  },
+  "keywords": [
+    "pesantren",
+    "pembayaran",
+    "spp",
+    "bettet"
+  ],
+  "license": "MIT"
+}
